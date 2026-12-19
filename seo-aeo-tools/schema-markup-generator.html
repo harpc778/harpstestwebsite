@@ -57,7 +57,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500..700&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -66,12 +66,12 @@
       --error: #B3261E; --error-light: #FBEAE9;
     }
     html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+    body { font-family:var(--font-body); background: var(--cream); color: var(--ink); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
 
     .page-header { max-width: 1240px; margin: 0 auto; padding: 56px 40px 32px; border-bottom: 1px solid var(--border); }
     .article-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 16px; background: var(--accent-light); color: var(--accent); }
-    .page-title { font-family: 'Instrument Serif', serif; font-size: clamp(32px, 4vw, 50px); letter-spacing: -1.5px; line-height: 1.1; max-width: 720px; margin-bottom: 14px; }
-    .page-title em { font-style: italic; color: var(--accent); }
+    .page-title { font-family:var(--font-heading); font-weight:700; font-size: clamp(32px, 4vw, 50px); letter-spacing:-0.035em; line-height: 1.1; max-width: 720px; margin-bottom: 14px; }
+    .page-title em { font-style:normal; color: var(--accent); }
     .page-sub { font-size: 16px; color: var(--mid); max-width: 560px; line-height: 1.6; }
 
     .tool-wrap { max-width: 1240px; margin: 0 auto; padding: 40px 40px 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
@@ -83,7 +83,7 @@
 
     .select-wrap { position: relative; margin-bottom: 24px; }
     select#schemaType {
-      width: 100%; appearance: none; -webkit-appearance: none; font-family: 'DM Sans', sans-serif;
+      width: 100%; appearance: none; -webkit-appearance: none; font-family:var(--font-body);
       font-size: 16px; font-weight: 500; color: var(--ink); background: var(--surface);
       border: 1px solid var(--border); border-radius: 12px; padding: 14px 42px 14px 16px; cursor: pointer;
       transition: border-color 0.15s;
@@ -97,7 +97,7 @@
     label .req { color: var(--accent); }
     label .hint { display: block; font-weight: 400; color: var(--mid); font-size: 11.5px; margin-top: 2px; }
     input[type="text"], input[type="url"], input[type="date"], input[type="number"], textarea, select.field-select {
-      width: 100%; font-family: 'DM Sans', sans-serif; font-size: 14.5px; color: var(--ink);
+      width: 100%; font-family:var(--font-body); font-size: 14.5px; color: var(--ink);
       background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
       padding: 10px 13px; transition: border-color 0.15s, background 0.15s;
     }
@@ -114,7 +114,7 @@
     .repeat-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; position: relative; }
     .repeat-item-remove { position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 50%; border: none; background: #fff; color: var(--mid); font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s, color 0.15s; }
     .repeat-item-remove:hover { background: var(--error-light); color: var(--error); }
-    .repeat-add { width: 100%; padding: 11px; border-radius: 10px; border: 1.5px dashed var(--border); background: transparent; color: var(--accent); font-family: 'DM Sans', sans-serif; font-size: 13.5px; font-weight: 500; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+    .repeat-add { width: 100%; padding: 11px; border-radius: 10px; border: 1.5px dashed var(--border); background: transparent; color: var(--accent); font-family:var(--font-body); font-size: 13.5px; font-weight: 500; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
     .repeat-add:hover { border-color: var(--accent); background: var(--accent-light); }
 
     /* PREVIEW PANEL */
@@ -122,10 +122,10 @@
     .preview-panel { background: var(--forest); border-radius: 16px; padding: 24px; overflow: hidden; }
     .preview-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .preview-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
-    .copy-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: #fff; color: var(--forest); font-family: 'DM Sans', sans-serif; font-size: 12.5px; font-weight: 600; border: none; cursor: pointer; transition: background 0.18s, transform 0.18s; }
+    .copy-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; background: #fff; color: var(--forest); font-family:var(--font-body); font-size: 12.5px; font-weight: 600; border: none; cursor: pointer; transition: background 0.18s, transform 0.18s; }
     .copy-btn:hover { background: #f0faf4; transform: translateY(-1px); }
     .copy-btn.copied { background: #6EE7A0; color: var(--forest); }
-    pre#schemaOutput { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.65; color: #E8F5EE; white-space: pre-wrap; word-break: break-word; max-height: 560px; overflow-y: auto; }
+    pre#schemaOutput { font-family:var(--font-mono); font-size: 12.5px; line-height: 1.65; color: #E8F5EE; white-space: pre-wrap; word-break: break-word; max-height: 560px; overflow-y: auto; }
     pre#schemaOutput .k { color: #6EE7A0; }
     pre#schemaOutput::-webkit-scrollbar { width: 6px; }
     pre#schemaOutput::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 6px; }
@@ -147,10 +147,10 @@
     .copy-btn.ghost:hover { background: rgba(255,255,255,0.08); }
     .panel-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
     .panel-top .panel-heading { margin-bottom: 0; }
-    .tool-btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .tool-btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--ink); font-family:var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; }
     .tool-btn:hover { border-color: var(--accent); }
     .preview-head { flex-wrap: wrap; gap: 10px; }
-    .back-link { display: inline-flex; align-items: center; min-height: 44px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mid); text-decoration: none; margin-bottom: 8px; }
+    .back-link { display: inline-flex; align-items: center; min-height: 44px; font-family:var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mid); text-decoration: none; margin-bottom: 8px; }
     .back-link:hover { color: var(--accent); }
     .privacy-note { max-width: 1240px; margin: -64px auto 0; padding: 0 40px 64px; font-size: 13.5px; color: var(--mid); display: flex; align-items: center; gap: 8px; }
     .privacy-note::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
@@ -160,19 +160,19 @@
 
     /* "More free tools" cards, same as /assets/tools.css */
     .more-tools { max-width: 1240px; margin: 0 auto; padding: 48px 40px 80px; border-top: 1px solid var(--border); }
-    .more-tools h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.8px; margin-bottom: 20px; }
+    .more-tools h2 { font-family:var(--font-heading); font-weight:700; font-size: clamp(26px, 3vw, 34px); letter-spacing:-0.025em; margin-bottom: 20px; }
     .tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; list-style: none; }
     .tool-grid > li { display: flex; min-width: 0; }
     .tool-card { display: flex; flex-direction: column; gap: 10px; width: 100%; background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 24px; text-decoration: none; color: var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform 0.15s, box-shadow 0.15s; }
     .tool-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
     .tool-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .tool-card h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 24px; line-height: 1.15; letter-spacing: -0.4px; }
+    .tool-card h3 { font-family:var(--font-heading); font-weight:600; font-size: 24px; line-height: 1.15; letter-spacing:-0.015em; }
     .tool-card p { font-size: 14.5px; color: var(--mid); line-height: 1.55; flex: 1; }
-    .tool-card .try { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+    .tool-card .try { font-family:var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
     @media (max-width: 980px) { .more-tools { padding: 40px 20px 64px; } .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) { .tool-grid { grid-template-columns: minmax(0, 1fr); } }
   </style>
-  <link rel="stylesheet" href="/assets/site-chrome.css?v=4" />
+  <link rel="stylesheet" href="/assets/site-chrome.css?v=5" />
 </head>
 <body>
 

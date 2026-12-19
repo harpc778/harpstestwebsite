@@ -4,16 +4,29 @@
    older inline nav styles. The markup is identical on every page.
 --------------------------------------------------------- */
 
+/* ---------------------------------------------------------
+   Typography: one place to change fonts site-wide.
+   Fallbacks are Arial sized to match each web font, so text
+   doesn't shift when the web fonts finish loading.
+--------------------------------------------------------- */
+@font-face { font-family: 'Space Grotesk Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'); size-adjust: 100.69%; ascent-override: 97.73%; descent-override: 29.30%; line-gap-override: 0%; }
+@font-face { font-family: 'DM Sans Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'); size-adjust: 102.30%; ascent-override: 96.97%; descent-override: 30.30%; line-gap-override: 0%; }
+:root {
+  --font-heading: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
+  --font-body: 'DM Sans', 'DM Sans Fallback', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
 /* Pages that pin the nav with position: fixed keep their own rule;
    :where() keeps this default at zero specificity. */
 :where(nav#nav) { position: sticky; top: 0; left: 0; right: 0; z-index: 100; }
 
 nav#nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; padding: 0 40px; background: var(--cream, #FAFAF7); border-bottom: 3px solid var(--ink, #111110); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
-nav#nav .nav-logo { font-family: 'Instrument Serif', serif; color: var(--ink, #111110); text-decoration: none; display: flex; flex-direction: column; line-height: 1.15; letter-spacing: -0.3px; flex-shrink: 0; }
+nav#nav .nav-logo { font-family: var(--font-heading); font-weight: 700; color: var(--ink, #111110); text-decoration: none; display: flex; flex-direction: column; line-height: 1.15; letter-spacing: -0.02em; flex-shrink: 0; }
 nav#nav .nav-logo-top { font-size: 17px; }
-nav#nav .nav-logo-bottom { font-size: 12px; color: var(--accent, #1A6B3C); font-style: italic; }
+nav#nav .nav-logo-bottom { font-size: 12px; color: var(--accent, #1A6B3C); font-style: normal; font-weight: 500; }
 nav#nav .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
-nav#nav .nav-links a { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mid, #6B6B67); text-decoration: none; transition: color 0.2s; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+nav#nav .nav-links a { font-family:var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mid, #6B6B67); text-decoration: none; transition: color 0.2s; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
 nav#nav .nav-links a:hover { color: var(--ink, #111110); }
 nav#nav .nav-links a.active { color: var(--accent, #1A6B3C); }
 /* Services dropdown (desktop) */
@@ -28,7 +41,7 @@ nav#nav .nav-dd:hover .nav-dd-menu, nav#nav .nav-dd.open .nav-dd-menu { display:
 nav#nav .nav-dd-menu a { display: flex; width: 100%; padding: 8px 12px; color: var(--ink, #111110); }
 nav#nav .nav-dd-menu a:hover, nav#nav .nav-dd-menu a.active { background: var(--accent-light, #E8F5EE); color: var(--accent, #1A6B3C); }
 
-nav#nav .nav-cta { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: var(--ink, #111110); color: var(--cream, #FAFAF7); border: 2px solid var(--ink, #111110); border-radius: 0; box-shadow: 4px 4px 0 var(--ink, #111110); text-decoration: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; white-space: nowrap; flex-shrink: 0; }
+nav#nav .nav-cta { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; font-family:var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: var(--ink, #111110); color: var(--cream, #FAFAF7); border: 2px solid var(--ink, #111110); border-radius: 0; box-shadow: 4px 4px 0 var(--ink, #111110); text-decoration: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; white-space: nowrap; flex-shrink: 0; }
 nav#nav .nav-cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink, #111110); }
 
 nav#nav .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; cursor: pointer; background: var(--cream, #FAFAF7); border: 2px solid var(--ink, #111110); padding: 10px; flex-shrink: 0; }
@@ -39,7 +52,7 @@ nav#nav .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-
 
 #mobile-menu { display: none; position: fixed; top: 68px; left: 0; right: 0; max-height: calc(100vh - 68px); overflow-y: auto; background: var(--cream, #FAFAF7); border-bottom: 3px solid var(--ink, #111110); padding: 8px 20px 20px; z-index: 99; flex-direction: column; }
 #mobile-menu.open { display: flex; }
-#mobile-menu a { font-family: 'JetBrains Mono', monospace; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mid, #6B6B67); text-decoration: none; padding: 14px 0; min-height: 48px; display: flex; align-items: center; border-bottom: 2px solid var(--ink, #111110); transition: color 0.2s; }
+#mobile-menu a { font-family:var(--font-mono); font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mid, #6B6B67); text-decoration: none; padding: 14px 0; min-height: 48px; display: flex; align-items: center; border-bottom: 2px solid var(--ink, #111110); transition: color 0.2s; }
 #mobile-menu a:last-child { border-bottom: none; }
 #mobile-menu a:hover { color: var(--ink, #111110); }
 #mobile-menu a.active { color: var(--accent, #1A6B3C); }
@@ -61,14 +74,14 @@ nav#nav .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-
 }
 
 footer.site-footer { border-top: 3px solid var(--ink, #111110); padding: 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-footer.site-footer .footer-logo { font-family: 'Instrument Serif', serif; color: var(--ink, #111110); text-decoration: none; display: inline-flex; flex-direction: column; line-height: 1.3; }
+footer.site-footer .footer-logo { font-family: var(--font-heading); font-weight: 700; letter-spacing: -0.02em; color: var(--ink, #111110); text-decoration: none; display: inline-flex; flex-direction: column; line-height: 1.3; }
 footer.site-footer .footer-logo-top { font-size: 16px; }
-footer.site-footer .footer-logo-bottom { font-size: 12px; color: var(--accent, #1A6B3C); font-style: italic; }
+footer.site-footer .footer-logo-bottom { font-size: 12px; color: var(--accent, #1A6B3C); font-style: normal; font-weight: 500; }
 footer.site-footer .footer-links { display: flex; gap: 4px 22px; list-style: none; flex-wrap: wrap; margin: 0; padding: 0; }
-footer.site-footer .footer-links a { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mid, #6B6B67); text-decoration: none; transition: color 0.2s; display: inline-flex; align-items: center; min-height: 44px; }
+footer.site-footer .footer-links a { font-family:var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mid, #6B6B67); text-decoration: none; transition: color 0.2s; display: inline-flex; align-items: center; min-height: 44px; }
 footer.site-footer .footer-links a:hover { color: var(--ink, #111110); }
 footer.site-footer .footer-links a.active { color: var(--accent, #1A6B3C); }
-footer.site-footer .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mid, #6B6B67); }
+footer.site-footer .footer-copy { font-family:var(--font-mono); font-size: 11px; color: var(--mid, #6B6B67); }
 @media (max-width: 768px) {
   footer.site-footer { flex-direction: column; text-align: center; justify-content: center; padding: 32px 20px; }
   footer.site-footer .footer-links { justify-content: center; }
