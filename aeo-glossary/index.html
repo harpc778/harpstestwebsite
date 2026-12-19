@@ -42,7 +42,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500..700&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/tools.css" />
   <script type="application/ld+json">
 {
@@ -582,45 +582,45 @@
 }
   </script>
   <style>
-    .gl-head-meta { margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mid); }
+    .gl-head-meta { margin-top: 14px; font-family:var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mid); }
     .gl-controls { position: sticky; top: 71px; z-index: 50; background: var(--cream); border-bottom: 1px solid var(--border); }
     .gl-controls-in { max-width: 1240px; margin: 0 auto; padding: 14px 40px 10px; display: flex; flex-direction: column; gap: 10px; }
     .gl-search { position: relative; max-width: 560px; }
-    .gl-search input { width: 100%; -webkit-appearance: none; appearance: none; font-family: 'DM Sans', sans-serif; font-size: 16px; color: var(--ink); background: #fff; border: 1.5px solid var(--ink); border-radius: 10px; padding: 10px 44px 10px 14px; min-height: 46px; }
+    .gl-search input { width: 100%; -webkit-appearance: none; appearance: none; font-family:var(--font-body); font-size: 16px; color: var(--ink); background: #fff; border: 1.5px solid var(--ink); border-radius: 10px; padding: 10px 44px 10px 14px; min-height: 46px; }
     .gl-search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
-    .gl-search kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mid); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; background: var(--surface); }
+    .gl-search kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-family:var(--font-mono); font-size: 12px; color: var(--mid); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; background: var(--surface); }
     .az { display: flex; gap: 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .az::-webkit-scrollbar { display: none; }
-    .az a, .az span { flex: 0 0 auto; min-width: 34px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; border-radius: 8px; text-decoration: none; }
+    .az a, .az span { flex: 0 0 auto; min-width: 34px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; font-family:var(--font-mono); font-size: 13px; font-weight: 700; border-radius: 8px; text-decoration: none; }
     .az a { color: var(--ink); }
     .az a:hover { background: var(--accent-light); color: var(--accent); }
     .az a.dim, .az span.off { color: #C9C9C3; pointer-events: none; font-weight: 500; }
     .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
     .chips::-webkit-scrollbar { display: none; }
-    .chips button { flex: 0 0 auto; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-family: 'DM Sans', sans-serif; font-size: 13.5px; font-weight: 500; color: var(--ink); cursor: pointer; }
+    .chips button { flex: 0 0 auto; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-family:var(--font-body); font-size: 13.5px; font-weight: 500; color: var(--ink); cursor: pointer; }
     .chips button .n { color: var(--mid); font-size: 12px; margin-left: 2px; }
     .chips button[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
     .chips button[aria-pressed="true"] .n { color: #B9B9B3; }
     .gl-main { max-width: 1240px; margin: 0 auto; padding: 28px 40px 24px; }
     .start { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 14px; }
-    .start strong { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); margin-right: 4px; }
+    .start strong { font-family:var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); margin-right: 4px; }
     .start a { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 12px; border-radius: 999px; background: var(--accent-light); color: var(--accent); font-weight: 600; text-decoration: none; }
     .start a:hover { background: var(--accent); color: #fff; }
     .count { font-size: 13.5px; color: var(--mid); margin-bottom: 8px; min-height: 20px; }
     .letter { padding-top: 20px; scroll-margin-top: var(--gl-offset, 250px); }
-    .letter h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 44px; line-height: 1; color: var(--accent); border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 18px; }
+    .letter h2 { font-family:var(--font-heading); font-weight:700; font-size: 44px; line-height: 1; color: var(--accent); border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 18px; }
     .term-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .term { position: relative; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; scroll-margin-top: var(--gl-offset, 250px); transition: border-color 0.2s, box-shadow 0.2s; }
     .term:target, .term.flash { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
     .alias { position: absolute; top: 0; scroll-margin-top: var(--gl-offset, 250px); }
     .term-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .term h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 25px; line-height: 1.15; letter-spacing: -0.3px; }
+    .term h3 { font-family:var(--font-heading); font-weight:600; font-size: 25px; line-height: 1.15; letter-spacing:-0.015em; }
     .term h3 a { color: var(--ink); text-decoration: none; }
     .term h3 a:hover { color: var(--accent); }
-    .link-btn { flex: 0 0 auto; min-height: 32px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mid); cursor: pointer; }
+    .link-btn { flex: 0 0 auto; min-height: 32px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-family:var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mid); cursor: pointer; }
     .link-btn:hover { border-color: var(--accent); color: var(--accent); }
     .link-btn.done { background: #6EE7A0; border-color: #6EE7A0; color: var(--forest); }
-    .cat-tag { display: inline-block; margin: 6px 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mid); background: var(--surface); border-radius: 999px; padding: 2px 9px; }
+    .cat-tag { display: inline-block; margin: 6px 0 10px; font-family:var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mid); background: var(--surface); border-radius: 999px; padding: 2px 9px; }
     .def { font-size: 15.5px; line-height: 1.65; }
     .related { margin-top: 12px; font-size: 13.5px; color: var(--mid); line-height: 1.7; }
     .related span { font-weight: 600; color: var(--ink); }
@@ -633,7 +633,7 @@
     .empty button { font: inherit; color: var(--accent); background: none; border: none; cursor: pointer; text-decoration: underline; padding: 0; }
     .hidden { display: none !important; }
     .to-top { max-width: 1240px; margin: 0 auto; padding: 16px 40px 72px; }
-    .to-top a { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
+    .to-top a { font-family:var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
     @media (max-width: 980px) {
       .gl-controls-in, .gl-main { padding-left: 20px; padding-right: 20px; }
       .to-top { padding: 12px 20px 56px; }
@@ -646,7 +646,7 @@
       .gl-controls-in { padding-top: 10px; padding-bottom: 8px; gap: 8px; }
     }
   </style>
-  <link rel="stylesheet" href="/assets/site-chrome.css?v=4" />
+  <link rel="stylesheet" href="/assets/site-chrome.css?v=5" />
 </head>
 <body>
 
