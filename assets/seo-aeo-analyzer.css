@@ -1,0 +1,127 @@
+/* ---------------------------------------------------------
+   SEO & AEO Analyzer page styles.
+   Loaded after /assets/tools.css and reuses its variables,
+   panels, buttons, tabs, notices and data tables. Classes
+   prefixed "sa-" are specific to this tool.
+--------------------------------------------------------- */
+
+/* Colours that tell the two URLs apart */
+:root { --sa-a: var(--accent); --sa-b: #8A5A0B; --sa-b-light: #FDF3E1; }
+
+/* ---------- Input form ---------- */
+.sa-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; }
+.sa-fields .field-group { margin-bottom: 0; }
+.sa-form-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: var(--mid); }
+.sa-link-btn { background: none; border: 0; padding: 0; min-height: 44px; font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.sa-link-btn:hover { color: var(--forest); }
+.sa-link-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+button:disabled { opacity: 0.55; cursor: wait; }
+.sa-status { max-width: 1240px; margin: 0 auto; padding: 0 40px; font-size: 14px; color: var(--mid); min-height: 24px; }
+
+/* ---------- Results ---------- */
+.sa-results { max-width: 1240px; margin: 0 auto; padding: 16px 40px 56px; }
+.sa-results > .notice { margin-bottom: 20px; }
+.sa-report-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.sa-report-head h2 { font-family: var(--font-heading); font-weight: 700; font-size: clamp(24px, 3vw, 30px); letter-spacing: -0.025em; }
+.sa-report-head p { color: var(--mid); font-size: 13.5px; }
+
+.sa-page-grid, .sa-twocol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.sa-page-card { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--sa-a); border-radius: 12px; min-width: 0; }
+.sa-page-card.sa-b { border-left-color: var(--sa-b); }
+.sa-page-card b { overflow-wrap: anywhere; font-weight: 600; }
+.sa-page-card .sa-tag { align-self: flex-start; margin-top: 6px; }
+
+.sa-metric-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 12px 0 20px; }
+.sa-metric { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.sa-metric strong { display: block; font-family: var(--font-heading); font-size: 22px; letter-spacing: -0.03em; }
+.sa-metric strong span { color: var(--mid); font-family: var(--font-body); font-size: 13px; font-weight: 400; margin: 0 5px; }
+.sa-val-a { color: var(--sa-a); }
+.sa-val-b { color: var(--sa-b); }
+
+/* Report panel: tabs, title + filter, then the body */
+.sa-report { padding: 8px 24px 24px; }
+.sa-report .tabs { margin-bottom: 0; overflow-y: hidden; }
+.sa-filters { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0 16px; }
+.sa-filters h3 { font-family: var(--font-heading); font-weight: 600; font-size: 20px; letter-spacing: -0.015em; }
+.sa-filters p { color: var(--mid); font-size: 13.5px; }
+.sa-filters input[type="search"] { width: min(280px, 40%); font-family: var(--font-body); font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; min-height: 44px; }
+.sa-filters input[type="search"]:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px var(--accent-light); }
+
+/* Comparison tables */
+.sa-table { table-layout: fixed; overflow-wrap: anywhere; }
+.sa-table td, .sa-table th[scope="row"] { white-space: pre-wrap; }
+.sa-table th[scope="row"] { width: 24%; font-size: 13.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); background: #fff; }
+.sa-table thead th:nth-child(2) { color: var(--sa-a); }
+.sa-table thead th:nth-child(3) { color: var(--sa-b); }
+
+/* Two-column element lists (Headings, Links, Images, Schema, Social, International) */
+.sa-col { min-width: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; }
+.sa-col-title { font-weight: 600; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--border); border-top: 4px solid var(--sa-a); }
+.sa-col.sa-b .sa-col-title { border-top-color: var(--sa-b); }
+.sa-item { padding: 12px 14px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; font-size: 14px; }
+.sa-item:last-child { border-bottom: 0; }
+.sa-item p { margin: 3px 0; }
+.sa-empty { padding: 18px; color: var(--mid); font-style: italic; }
+.sa-small { font-size: 12.5px; color: var(--mid); }
+.sa-warn { color: var(--error); }
+.sa-tag { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: var(--accent-light); color: var(--accent); margin-right: 8px; vertical-align: 1px; }
+.sa-tag-warn { background: var(--warn-light); color: var(--warn); }
+.sa-raw { font-family: var(--font-mono); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface); padding: 10px; border-radius: 8px; max-height: 380px; overflow: auto; margin-top: 6px; }
+.sa-item details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin-top: 4px; }
+
+/* Heading outline indentation */
+.sa-level-2 { padding-left: 12px; } .sa-level-3 { padding-left: 24px; } .sa-level-4 { padding-left: 36px; }
+.sa-level-5 { padding-left: 48px; } .sa-level-6 { padding-left: 60px; }
+
+/* "Looks JavaScript-dependent" warnings in Overview and Content */
+.sa-js-flag { margin-bottom: 12px; }
+.sa-js-flag .sa-small { display: block; margin-top: 4px; color: #4D3405; }
+
+.sa-note { font-size: 13px; color: var(--mid); margin-top: 16px; }
+
+/* ---------- How to use it and FAQs ---------- */
+.sa-section { max-width: 1240px; margin: 0 auto; padding: 56px 40px; border-top: 1px solid var(--border); }
+.sa-section h2 { font-family: var(--font-heading); font-weight: 700; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.025em; margin-bottom: 8px; }
+.sa-section h2 em { font-style: normal; color: var(--accent); }
+
+/* Numbered step cards, same style as the AI Visibility Tracker page */
+.sa-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; list-style: none; counter-reset: step; }
+.sa-steps li { counter-increment: step; background: #fff; border: 2.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: 24px 22px; transition: transform 0.15s, box-shadow 0.15s; }
+.sa-steps li:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
+.sa-steps li::before { content: counter(step); display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-bottom: 14px; background: var(--ink); color: #fff; font-family: var(--font-mono); font-weight: 700; font-size: 15px; }
+.sa-steps li:hover::before { background: var(--accent); }
+.sa-steps strong { display: block; font-family: var(--font-heading); font-weight: 600; font-size: 20px; letter-spacing: -0.015em; line-height: 1.2; margin-bottom: 6px; }
+.sa-steps p { font-size: 14.5px; color: var(--mid); line-height: 1.65; }
+.sa-steps-foot { margin-top: 24px; font-size: 15px; }
+.sa-steps-foot a, .sa-faq .a a { color: var(--accent); font-weight: 600; }
+
+/* FAQ accordion, same style as the AI Visibility Audit page */
+.sa-faq { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
+.sa-faq details { background: #fff; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.sa-faq summary { cursor: pointer; list-style: none; padding: 18px 56px 18px 20px; font-family: var(--font-heading); font-weight: 600; font-size: 20px; letter-spacing: -0.015em; position: relative; }
+.sa-faq summary::-webkit-details-marker { display: none; }
+.sa-faq summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 18px; font-weight: 700; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); background: var(--cream); }
+.sa-faq details[open] summary::after { content: '\2212'; background: #6EE7A0; }
+.sa-faq details[open] summary { border-bottom: 2px dashed var(--ink); }
+.sa-faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.sa-faq .a { padding: 16px 20px 20px; font-size: 15px; line-height: 1.7; color: #2e2e2c; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .sa-status { padding: 0 20px; }
+  .sa-results { padding: 16px 20px 48px; }
+  .sa-section { padding: 44px 20px; }
+  .sa-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sa-fields .btn { grid-column: 1 / -1; }
+  .sa-metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sa-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .sa-fields, .sa-page-grid, .sa-twocol, .sa-steps { grid-template-columns: minmax(0, 1fr); }
+  .sa-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sa-report { padding: 4px 14px 16px; }
+  .sa-filters { flex-direction: column; align-items: stretch; }
+  .sa-filters input[type="search"] { width: 100%; }
+  .sa-table { min-width: 560px; }
+  .sa-faq summary { font-size: 18px; }
+}
